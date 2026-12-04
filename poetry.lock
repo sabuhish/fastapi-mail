@@ -2413,4 +2413,4 @@ redis = ["redis"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "4954cca424253f81cac3a4bee2e5e139cbe25e1cf3b81ad0415583a4b4c52dd0"
+content-hash = "57d6945c872bf3e25d6f378ed9a8009d75d1fc5d33f235fa10c585af97463c98"
