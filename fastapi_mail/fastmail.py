@@ -89,11 +89,13 @@ class FastMail(_MailMixin):
 
         template_body = html if message.subtype == MessageType.html else plain
         alternative_body = plain if message.subtype == MessageType.html else html
-        message = message.model_copy(update={
-            "multipart_subtype": MultipartSubtypeEnum.alternative,
-            "template_body": template_body,
-            "alternative_body": alternative_body,
-        })
+        message = message.model_copy(
+            update={
+                "multipart_subtype": MultipartSubtypeEnum.alternative,
+                "template_body": template_body,
+                "alternative_body": alternative_body,
+            }
+        )
 
         msg = MailMsg(message)
         sender = await self._sender(message)
