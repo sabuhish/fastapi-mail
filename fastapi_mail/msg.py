@@ -56,10 +56,11 @@ class MailMsg:
         self.subtype = entries.subtype
         self.multipart_subtype = entries.multipart_subtype
         self.headers = entries.headers
-        if self.headers and "message-id" in self.headers:
-            self.msgId = self.headers["message-id"]
-        else:
-            self.msgId = make_msgid()
+        msg_id = None
+        for name, value in (self.headers or {}).items():
+            if name.lower() == "message-id":
+                msg_id = value
+        self.msgId = msg_id if msg_id is not None else make_msgid()
 
     def _mimetext(self, text: str, subtype: str) -> MIMEText:
         """
@@ -174,6 +175,9 @@ class MailMsg:
 
         if self.headers:
             for header_name, header_content in self.headers.items():
+                # Message-ID is already set above from the same value
+                if header_name.lower() == "message-id":
+                    continue
                 self.message.add_header(header_name, header_content)
 
         return self.message

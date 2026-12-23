@@ -351,3 +351,20 @@ async def test_non_ascii_names_are_rfc2047_encoded():
     assert _decode(msg_object["Cc"]) == ("René Méndez", "rmendez@example.com")
     assert _decode(msg_object["Bcc"]) == ("Straße Müller", "strasse@example.com")
     assert _decode(msg_object["Reply-To"]) == ("Renée Doe", "reply@example.com")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("header_name", ["message-id", "Message-ID", "Message-Id"])
+async def test_custom_msgid_header_not_duplicated(header_name):
+    message = MessageSchema(
+        subject="test subject",
+        recipients=["test@gmail.com"],
+        body="test",
+        subtype=MessageType.plain,
+        headers={header_name: "<custom@example.com>"},
+    )
+
+    msg = MailMsg(message)
+    msg_object = await msg._message("test@example.com")
+
+    assert msg_object.get_all("Message-ID") == ["<custom@example.com>"]
